@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>露营装备集市 - 迷你电商</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1 class="logo">🏕️ 露营装备集市</h1>
+      <button class="cart-toggle-btn" id="cartToggleBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+        <span class="cart-text">购物车</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <aside class="filter-sidebar">
+      <div class="filter-section">
+        <h3 class="filter-title">商品分类</h3>
+        <div class="category-list" id="categoryList">
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-title">价格区间</h3>
+        <div class="price-filter">
+          <div class="price-input-group">
+            <label>最低</label>
+            <input type="number" id="minPrice" placeholder="¥0" min="0">
+          </div>
+          <span class="price-separator">-</span>
+          <div class="price-input-group">
+            <label>最高</label>
+            <input type="number" id="maxPrice" placeholder="不限" min="0">
+          </div>
+          <button class="apply-price-btn" id="applyPriceBtn">应用</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-title">排序方式</h3>
+        <select class="sort-select" id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+          <option value="name-asc">名称 A-Z</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="products-section">
+      <div class="products-header">
+        <h2 class="products-title">全部商品</h2>
+        <span class="products-count" id="productsCount">0 件商品</span>
+      </div>
+      <div class="products-grid" id="productsGrid">
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">购物车</h2>
+      <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>购物车还是空的</p>
+        <p class="cart-empty-hint">去挑选一些装备吧！</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="cart-total">
+        <span class="cart-total-label">合计</span>
+        <span class="cart-total-price" id="cartTotal">¥0.00</span>
+      </div>
+      <button class="checkout-btn">去结算</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
